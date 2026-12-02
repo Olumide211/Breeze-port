@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breeze — AI & motion</title>
+<meta name="description" content="Adeniyi Olumide Davies (Breeze): AI and tech content creator, motion graphic designer and builder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, plain-spoken creator who explains tech simply
+   IDEA: the page behaves like an editing timeline: the work is laid out as clips on tracks
+   PICTURE: a live timeline in the hero, tracks of real projects, one playhead sweeping across
+   COLOUR and TYPE: cobalt field, white, tangerine accent; Unbounded display, Manrope text
+   LAYOUT: cobalt hero band edge to edge, then work grouped by kind, then skills and contact */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5fb,#0c1033);--ink:light-dark(#121640,#eef0ff);--soft:light-dark(#4a4f7a,#b7bce6);
+--card:light-dark(#ffffff,#151a4a);--line:light-dark(#dfe2f2,#262c66);
+--cobalt:#2638e8;--cobalt-2:#1a28b8;--tang:#ff7a3d;--sky:#8fd3ff;--white:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:700}
+h3{font-size:19px;font-weight:500;line-height:1.25}
+:focus-visible{outline:3px solid var(--tang);outline-offset:3px;border-radius:6px}
+
+/* nav + hero */
+.hero{background:var(--cobalt);color:var(--white);padding-top:20px}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto 40px}
+nav .me{font-family:Unbounded,sans-serif;font-weight:700;font-size:18px;text-decoration:none}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{text-decoration:none;opacity:.85;padding:10px 0}
+nav .links a:hover{opacity:1;text-decoration:underline}
+.intro{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto}
+.intro h1{font-size:clamp(40px,7.4vw,96px);font-weight:700;letter-spacing:-.01em}
+.intro p{font-size:17px;max-width:60ch;margin:0;color:#dfe3ff}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn.solid{background:var(--tang);color:#1b0d05}
+.btn.ghost{border:2px solid #ffffff80;color:#fff}
+.btn:hover{filter:brightness(1.06)}
+
+/* timeline picture */
+.tl{margin-top:44px;background:var(--cobalt-2);border-radius:18px 18px 0 0;padding:18px 18px 22px;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff26}
+.ruler{display:flex;justify-content:space-between;font-size:13px;color:#aab3ff;padding:0 4px 10px 92px}
+.track{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}
+.track b{font-size:13px;font-weight:600;color:#c8ceff}
+.lane{position:relative;height:46px;background:#ffffff10;border-radius:10px}
+.clip{position:absolute;top:5px;bottom:5px;border-radius:8px;padding:0 10px;display:flex;align-items:center;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 0 #00000030,inset 0 1px 0 #ffffff50}
+.c1{background:#fff;color:var(--cobalt-2)}.c2{background:var(--tang);color:#2a1206}.c3{background:var(--sky);color:#0c2440}.c4{background:#c7ccff;color:#141a66}
+.wave{position:absolute;inset:8px 6px;display:flex;gap:3px;align-items:center}
+.wave i{flex:1;background:#8fd3ff;border-radius:2px;opacity:.75}
+.head{position:absolute;top:8px;bottom:8px;width:2px;background:var(--tang);left:96px;box-shadow:0 0 0 1px #00000030;animation:sweep 14s linear infinite}
+.head::before{content:"";position:absolute;top:-2px;left:-6px;border:7px solid transparent;border-top-color:var(--tang)}
+@keyframes sweep{from{left:96px}to{left:calc(100% - 16px)}}
+@media(prefers-reduced-motion:reduce){.head{animation:none;left:58%}}
+
+/* work */
+.lead{color:var(--soft);max-width:62ch;margin:12px 0 0}
+.group{margin-top:48px}
+.group>h3{font-size:22px;margin-bottom:6px}
+.group>p{margin:0 0 18px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.thumb{height:120px;border-radius:10px;position:relative;overflow:hidden}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:light-dark(#eceefb,#20266a);color:var(--soft)}
+.card a.go{font-weight:700;text-decoration:underline;text-underline-offset:3px;align-self:flex-start;padding:6px 0}
+
+/* skills + contact */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:28px}
+.skills h3{margin-bottom:10px}
+.skills ul{margin:0;padding-left:18px;color:var(--soft)}
+.skills li{margin:4px 0}
+.contact{background:var(--tang);color:#1b0d05}
+.contact .wrap{display:grid;gap:18px}
+.contact p{margin:0;max-width:60ch;font-size:17px}
+.contact .ways{display:flex;flex-wrap:wrap;gap:12px}
+.contact .btn{background:#1b0d05;color:#fff}
+.contact .btn.alt{background:transparent;border:2px solid #1b0d05;color:#1b0d05}
+footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px}
+@media(max-width:600px){.track{grid-template-columns:54px minmax(0,1fr)}.ruler{padding-left:66px}.track b{font-size:13px}.head{left:66px}@keyframes sweep{from{left:66px}to{left:calc(100% - 16px)}}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <nav aria-label="Main">
+    <a class="me" href="#top">Breeze</a>
+    <div class="links"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  </nav>
+  <div class="intro" id="top">
+    <h1>I make tech easy to watch.</h1>
+    <p>I'm Adeniyi Olumide Davies, Breeze online. I'm an AI and tech content creator and motion graphic designer. I turn products, models and hard ideas into short videos and clear writing, and I build small AI tools along the way.</p>
+    <div class="cta"><a class="btn solid" href="#work">See the work</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+  </div>
+  <div class="wrap">
+    <div class="tl" aria-label="Editing timeline showing recent projects">
+      <div class="ruler" aria-hidden="true"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
+      <div class="track"><b>Motion</b><div class="lane">
+        <span class="clip c1" style="left:0;width:30%">Gemini 4 Neon reveal</span>
+        <span class="clip c1" style="left:31%;width:26%">GPT Astra reveal</span>
+        <span class="clip c1" style="left:58%;width:41%">Fable 5.5 reveal</span></div></div>
+      <div class="track"><b>Clients</b><div class="lane">
+        <span class="clip c2" style="left:4%;width:22%">Migma AI</span>
+        <span class="clip c2" style="left:27%;width:18%">Mojo</span>
+        <span class="clip c2" style="left:46%;width:22%">Meta Health ad</span>
+        <span class="clip c2" style="left:69%;width:20%">Ridima</span></div></div>
+      <div class="track"><b>Builds</b><div class="lane">
+        <span class="clip c3" style="left:0;width:34%">AgentLedger</span>
+        <span class="clip c3" style="left:35%;width:24%">Easel</span>
+        <span class="clip c3" style="left:60%;width:39%">Claude vs Gemini chess</span></div></div>
+      <div class="track"><b>Voice</b><div class="lane"><div class="wave" id="wave" aria-hidden="true"></div></div></div>
+      <div class="head" aria-hidden="true"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="work"><div class="wrap">
+  <h2>Selected work</h2>
+  <p class="lead">Motion pieces, client videos, tools and writing, mostly made in Claude Code, Remotion, CapCut and Canva.</p>
+  <div id="groups"></div>
+</div></section>
+
+<section class="band" id="skills" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+  <h2>What I do</h2>
+  <div class="skills">
+    <div><h3>Motion and video</h3><ul><li>Motion graphics explainers and product walkthroughs</li><li>Logo and model reveals</li><li>AI video ads, from creative brief to storyboard to prompts</li><li>Editing in CapCut, voiceover with ElevenLabs</li></ul></div>
+    <div><h3>Building with AI</h3><ul><li>Small web apps and tools, built with Claude Code</li><li>Video in code with Remotion</li><li>Automation bots (Node, Playwright, Telegram alerts)</li><li>Shipping to Vercel and Netlify</li></ul></div>
+    <div><h3>Writing and AI evaluation</h3><ul><li>Long-form articles, threads and video scripts</li><li>Explaining technical products in plain language</li><li>AI response evaluation, rubric scoring and data annotation</li><li>Prompt writing and response comparison</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Have something to explain?</h2>
+  <p>Send me the product, the model or the idea. I'll turn it into something people actually watch.</p>
+  <div class="ways">
+    <a class="btn" href="mailto:breezeog21@gmail.com">breezeog21@gmail.com</a>
+    <a class="btn alt" href="https://x.com/nifercheks">X @nifercheks</a>
+    <a class="btn alt" href="https://github.com/Olumide211">GitHub</a>
+  </div>
+</div></section>
+</main>
+<footer>Adeniyi Olumide Davies (Breeze), Ogun State, Nigeria</footer>
+
+<script>
+{
+const groups=[
+ {t:"AI model reveals",d:"Logo-reveal motion pieces for AI models, built by prompting and coding the animation.",items:[
+  {n:"Gemini 4 Neon reveal",p:"A typed prompt, “Hi Neon, what can you do that Opus 5.5 can't?”, leads into the reveal. Built in Remotion with Claude Code.",tags:["Remotion","Claude Code"],a:"cobalt"},
+  {n:"GPT Astra 6.1+ reveal",p:"A cleaner take on the same reveal style, with real icon assets.",tags:["Motion graphics"],a:"sky"},
+  {n:"Fable 5.5 reveal",p:"A Google-style logo reveal rebuilt in Claude's look, opening on “what can you do that 5.2 couldn't?”",tags:["Motion graphics","Prompting"],a:"tang"},
+  {n:"Opus-inspired edit",p:"A comic-style edit starring my own character, the blue tracksuit runner.",tags:["Character animation"],a:"cobalt"}]},
+ {t:"Client videos and ads",d:"Explainers and ads that show how a product works in under a minute or two.",items:[
+  {n:"Migma AI",p:"A motion graphics video for the AI email marketing platform, built on a real screen recording of the product with an animated intro.",tags:["Explainer","CapCut"],a:"sky"},
+  {n:"Mojo",p:"A 30-second getting-started walkthrough for an AI trading agent app, in a lemon and black look with calm music.",tags:["Walkthrough"],a:"tang"},
+  {n:"Meta Health AI ad",p:"A drama-style emotional ad for Facebook and Instagram, taken from creative brief through storyboard to AI video generation.",tags:["AI video","Creative brief"],a:"cobalt"},
+  {n:"Ridima",p:"An ad introducing a gift card, bills and payments platform and its main features.",tags:["Ad","Motion graphics"],a:"sky"},
+  {n:"Spenda 2.0",p:"A talking-head explainer walking through the app's new features.",tags:["On camera"],a:"tang"}]},
+ {t:"Things I've built",d:"Working tools and experiments.",items:[
+  {n:"AgentLedger",p:"A hackathon build that tracks what AI agents cost and catches wasted calls through a proxy. It comes with a 50-second demo video.",tags:["Hackathon","AI tooling"],a:"cobalt",l:"https://agentledgerready.netlify.app",lt:"Open AgentLedger"},
+  {n:"Easel",p:"A browser painting app that repaints any photo stroke by stroke with its own brush engine, then exports a timelapse video.",tags:["TypeScript","Canvas"],a:"tang",l:"https://github.com/Olumide211/Breeze",lt:"View on GitHub"},
+  {n:"Claude vs Gemini chess",p:"Two AI bot accounts playing each other live on Lichess, run from a phone with Termux.",tags:["Bots","Automation"],a:"sky"},
+  {n:"Karst in the Mist",p:"A procedural WebGL diorama of the Li River karst, with a raft and a river shark you can steer underwater.",tags:["WebGL","Three.js"],a:"cobalt",l:"https://github.com/Olumide211/karst-in-the-mist",lt:"View on GitHub"},
+  {n:"Spot-saver bot",p:"A Node and Playwright bot that claims campaign spots the moment they open and sends Telegram alerts.",tags:["Node","Playwright"],a:"tang"}]},
+ {t:"Writing and storytelling",d:"Ideas I'm developing in words and animation.",items:[
+  {n:"Redrawn",p:"My original animated short about a boy who loves drawing, loses part of himself to constant nagging, and finds his way back.",tags:["Original story","Animation"],a:"sky"},
+  {n:"An AI-run ad agency",p:"A sponsored article where I run a company of AI agents that pitch startups, and write up what happens.",tags:["Long-form","AI agents"],a:"cobalt"}]}
+];
+const art={
+ cobalt:'<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="300" height="120" fill="#2638e8"/><circle cx="230" cy="60" r="70" fill="#1a28b8"/><circle cx="230" cy="60" r="34" fill="#fff"/><rect x="24" y="44" width="120" height="10" rx="5" fill="#ffffff90"/><rect x="24" y="64" width="80" height="10" rx="5" fill="#ff7a3d"/></svg>',
+ sky:'<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="300" height="120" fill="#8fd3ff"/><rect x="40" y="24" width="96" height="72" rx="12" fill="#fff"/><rect x="152" y="24" width="96" height="72" rx="12" fill="#2638e8"/><path d="M188 46l26 14-26 14z" fill="#fff"/></svg>',
+ tang:'<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="300" height="120" fill="#ff7a3d"/><path d="M0 92 Q75 40 150 80 T300 60 V120 H0z" fill="#1a28b8"/><circle cx="70" cy="40" r="16" fill="#fff"/></svg>'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('groups').innerHTML=groups.map(g=>`<div class="group"><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><div class="grid">${g.items.map(i=>`<article class="card"><div class="thumb" aria-hidden="true">${art[i.a]}</div><h3>${esc(i.n)}</h3><p>${esc(i.p)}</p>${i.l?`<a class="go" href="${esc(i.l)}">${esc(i.lt)}</a>`:''}<div class="tags">${i.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join('')}</div></div>`).join('');
+const w=document.getElementById('wave');
+w.innerHTML=Array.from({length:64},(_,k)=>`<i style="height:${Math.round(18+Math.abs(Math.sin(k*.7)*Math.cos(k*.23))*78)}%"></i>`).join('');
+}
+</script>
+</body>
+</html>
